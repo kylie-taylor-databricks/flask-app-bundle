@@ -1,0 +1,20 @@
+# The Databricks App resource (this is the DABs piece that replaces a CLI deploy).
+resources:
+  apps:
+    flask_model_serving_app:
+      name: "flask-model-serving-app"
+      description: "A simple Flask app that serves model predictions (wraps a model serving endpoint)."
+
+      # Where the app's source code lives in this bundle.
+      source_code_path: ../src/app
+
+      # To query a REAL model serving endpoint, grant the app CAN_QUERY on it by
+      # uncommenting the block below. Until then the app uses a fake in-process
+      # model (see src/app/app.py), so nothing extra is provisioned.
+      #
+      # resources:
+      #   - name: "model"
+      #     description: "Model serving endpoint the app queries"
+      #     serving_endpoint:
+      #       name: "example-model-endpoint"
+      #       permission: "CAN_QUERY"

@@ -1,0 +1,13 @@
+# Databricks Apps runtime config: how to start the app + its environment.
+command: ["python", "app.py"]
+
+env:
+  # Name of the model serving endpoint this app would query (used only when
+  # USE_FAKE_MODEL is false). Placeholder by default.
+  - name: "MODEL_SERVING_ENDPOINT"
+    value: "example-model-endpoint"
+
+  # Keep "true" to use the built-in fake model so the app runs with no real
+  # endpoint. Set to "false" to query the real MODEL_SERVING_ENDPOINT above.
+  - name: "USE_FAKE_MODEL"
+    value: "true"

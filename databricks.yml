@@ -1,0 +1,19 @@
+# Databricks Asset Bundle for a simple Flask model-serving app on Databricks Apps.
+# Docs: https://docs.databricks.com/aws/en/dev-tools/bundles/
+bundle:
+  name: flask_model_serving_app
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    # workspace:
+    #   host: https://<your-workspace>.cloud.databricks.com
+
+  prod:
+    mode: production
+    # workspace:
+    #   host: https://<your-workspace>.cloud.databricks.com
